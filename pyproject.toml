@@ -1,0 +1,68 @@
+[project]
+name = "curlybrace"
+version = "0.1.0"
+description = "Curlybrace for matplotlib: A Python package for creating curly braces in matplotlib plots."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+authors = [
+    { name = "Matze", email = "matthias.teloeken@posteo.de" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.8",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+sources = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "A",  # flake8-builtins
+    "ANN",  # mypy
+    "ARG",  # flake8-unused-arguments
+    "B",  # Bugbear
+    "C4",  # flake8-comprehensions
+    "DTZ",  # flake8-datetimez
+    "E",  # pycodestyle
+    "F",  # Pyflakes
+    "FLY",  # flynt
+    "FA",  # flake8-fututre-annotations
+    "I",  # isort
+    "PTH",  # flake8-use-pathlib
+    "SIM",  # flake8-simplify
+    # "T20",  # flake8-print
+    "TCH",  # flake8-type-checking
+    "UP",  # pyupgrade
+    "W",  # pycodestyle
+    "C90",  # mccabe
+]
+
+[tool.ruff.format]
+quote-style = "preserve"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.pyright]
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false
+executionEnvironments = [
+    { root = "src" }, # necessary for relative imports
+]
+venvPath = "."
+venv = ".venv"
